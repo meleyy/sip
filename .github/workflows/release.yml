@@ -43,7 +43,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SIP_DODO_PRODUCT_ID: ${{ secrets.SIP_DODO_PRODUCT_ID }}
         with:
-          projectPath: app
+          projectPath: app/src-tauri
           tagName: v__VERSION__
           releaseName: "Sip v__VERSION__"
           releaseBody: "See the assets below to download Sip for macOS or Windows."
