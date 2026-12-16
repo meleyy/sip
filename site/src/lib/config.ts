@@ -2,8 +2,8 @@
  * Central configuration for the Sip landing page.
  * Update these URLs before deploying to production.
  */
-export const SITE_URL = "https://sip-water-omega.vercel.app";
-export const SUPPORT_EMAIL = "support@getsip.app";
+export const SITE_URL = "https://usesip.app";
+export const SUPPORT_EMAIL = "support@usesip.app";
 
 export const PRO_PRICE = "$2.99";
 export const PRO_REGULAR_PRICE = "$4.99";
