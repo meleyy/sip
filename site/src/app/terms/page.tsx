@@ -32,7 +32,7 @@ export default function TermsPage() {
 
         <h2>2. Pricing &amp; refunds</h2>
         <p>
-          Sip Pro is a one-time purchase ({PRO_PRICE} launch price) processed by <strong>Dodo Payments</strong> as our
+          Sip Pro is a one-time purchase ({PRO_PRICE} launch price) processed by <strong>Polar</strong> as our
           Merchant of Record. There are no recurring subscription charges. If you are unhappy with Sip Pro for any
           reason within 14 days of purchase, email{" "}
           <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a> with your receipt for a full refund.

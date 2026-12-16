@@ -41,7 +41,7 @@ jobs:
         uses: tauri-apps/tauri-action@v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          SIP_DODO_PRODUCT_ID: ${{ secrets.SIP_DODO_PRODUCT_ID }}
+          SIP_POLAR_ORG_ID: ${{ secrets.SIP_POLAR_ORG_ID }}
         with:
           projectPath: app/src-tauri
           tagName: v__VERSION__

@@ -3,8 +3,8 @@ import { listen } from "@tauri-apps/api/event";
 import { openUrl } from "@tauri-apps/plugin-opener";
 import { useEffect, useState } from "react";
 
-/** Live Dodo Payments checkout link for Sip Pro ($2.99 one-time). */
-export const PRO_CHECKOUT_URL = "https://checkout.dodopayments.com/buy/pdt_0NuCvZjDeeWUriNJW11kB?quantity=1";
+/** Live Polar checkout link for Sip Pro ($2.99 one-time). */
+export const PRO_CHECKOUT_URL = "https://buy.polar.sh/polar_cl_RcXmBxJKOkSqyPljogABVkEUfjTQwpfkMeih63dzT2Q";
 
 export type MonitorMode = "primary" | "cursor";
 
@@ -47,6 +47,7 @@ export async function openExternal(url: string) {
 const bus = new EventTarget();
 const mock: Snapshot = {
   settings: {
+    language: navigator.language.split("-")[0],
     intervalMin: 45,
     goal: 8,
     glassMl: 250,
@@ -167,14 +168,6 @@ export function useNow(ms = 15000) {
   return now;
 }
 
-export function relativeMinutes(targetSec: number, nowMs: number) {
-  const mins = Math.max(0, Math.round((targetSec * 1000 - nowMs) / 60000));
-  if (mins < 1) return "now";
-  if (mins < 60) return `${mins} min`;
-  const h = Math.floor(mins / 60);
-  const m = mins % 60;
-  return m ? `${h} h ${m}` : `${h} h`;
-}
 
 // ---------- sound ----------
 let ctx: AudioContext | null = null;

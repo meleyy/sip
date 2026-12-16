@@ -10,7 +10,7 @@ import { Ocean } from "@/components/Ocean";
 import { Scene } from "@/components/Scene";
 import { Sound } from "@/components/Sound";
 import {
-  DODO_CHECKOUT_URL,
+  POLAR_CHECKOUT_URL,
   PRO_PRICE,
   PRO_REGULAR_PRICE,
   SUPPORT_EMAIL,
@@ -35,7 +35,7 @@ const faq = [
   ],
   [
     "How does the Pro license work?",
-    "After checkout via Dodo Payments, you immediately receive a license key by email. Paste it into Settings → Unlock Sip Pro. One key covers up to 3 Mac & Windows devices and works offline after activation.",
+    "After checkout via Polar, you immediately receive a license key by email. Paste it into Settings → Unlock Sip Pro. One key covers up to 3 Mac & Windows devices and works offline after activation.",
   ],
   [
     "Where is my data stored?",
@@ -173,7 +173,7 @@ export default function Home() {
                 <li>{copy.follow}</li>
               </ul>
               <a
-                href={DODO_CHECKOUT_URL}
+                href={POLAR_CHECKOUT_URL}
                 target="_blank"
                 rel="noopener noreferrer"
                 className={`${s.white} ${s.full}`}

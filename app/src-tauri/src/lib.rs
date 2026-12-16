@@ -12,17 +12,17 @@ use tauri::{
 const TRAY_ID: &str = "sip";
 const ISLAND_W: f64 = 400.0;
 
-/// Dodo Payments public license API base URL.
-/// Override at build time with SIP_DODO_API_BASE=https://test.dodopayments.com for sandbox testing.
-const DODO_API_BASE: &str = match option_env!("SIP_DODO_API_BASE") {
+/// Polar public license API base URL.
+/// Override at build time with SIP_POLAR_API_BASE=https://sandbox-api.polar.sh for sandbox testing.
+const POLAR_API_BASE: &str = match option_env!("SIP_POLAR_API_BASE") {
     Some(v) => v,
-    None => "https://live.dodopayments.com",
+    None => "https://api.polar.sh",
 };
 
-/// Dodo Payments product_id check so only Sip Pro keys can unlock the app.
-const DODO_PRODUCT_ID: Option<&str> = match option_env!("SIP_DODO_PRODUCT_ID") {
-    Some(v) => Some(v),
-    None => Some("pdt_0NuCvZjDeeWUriNJW11kB"),
+/// Polar organization_id so only Sip Pro keys from this organization can unlock the app.
+const POLAR_ORG_ID: &str = match option_env!("SIP_POLAR_ORG_ID") {
+    Some(v) => v,
+    None => "24982e53-720a-4743-870c-fd5d8e6ad4cf",
 };
 
 fn default_interval_min() -> i64 { 45 }
@@ -406,24 +406,13 @@ fn scheduler_tick(app: &AppHandle) {
     }
 }
 
-// ---------- Dodo Payments license helpers ----------
+// ---------- Polar license helpers ----------
 
 #[derive(Deserialize)]
-struct DodoActivateResponse {
+struct PolarActivateResponse {
     id: String,
-    product: Option<DodoProduct>,
 }
 
-#[derive(Deserialize)]
-struct DodoProduct {
-    product_id: String,
-}
-
-#[derive(Deserialize)]
-struct DodoErrorResponse {
-    message: Option<String>,
-    error: Option<String>,
-}
 
 // ---------- commands ----------
 
@@ -522,7 +511,7 @@ fn update_settings(app: AppHandle, settings: Settings) {
 async fn activate_license(app: AppHandle, key: String) -> Result<Snapshot, String> {
     let trimmed = key.trim().to_string();
     if trimmed.is_empty() {
-        return Err("Please enter your license key.".to_string());
+        return Err("invalid".to_string());
     }
 
     // Local dev shortcut so you can test Pro UI without a network call in debug builds.
@@ -539,43 +528,27 @@ async fn activate_license(app: AppHandle, key: String) -> Result<Snapshot, Strin
     }
 
     let device_name = format!("Sip ({})", std::env::consts::OS);
-    let url = format!("{DODO_API_BASE}/licenses/activate");
+    let url = format!("{POLAR_API_BASE}/v1/customer-portal/license-keys/activate");
     let client = reqwest::Client::new();
     let res = client
         .post(&url)
         .json(&serde_json::json!({
-            "license_key": trimmed,
-            "name": device_name,
+            "key": trimmed,
+            "organization_id": POLAR_ORG_ID,
+            "label": device_name,
         }))
         .send()
         .await
-        .map_err(|_| "Could not reach the license server. Check your internet connection.".to_string())?;
+        .map_err(|_| "network".to_string())?;
 
     if !res.status().is_success() {
-        let msg = res
-            .json::<DodoErrorResponse>()
-            .await
-            .ok()
-            .and_then(|e| e.message.or(e.error))
-            .unwrap_or_else(|| "Invalid or already maxed-out license key.".to_string());
-        return Err(msg);
+        return Err(if res.status().is_server_error() { "activation" } else { "invalid" }.to_string());
     }
 
     let body = res
-        .json::<DodoActivateResponse>()
+        .json::<PolarActivateResponse>()
         .await
-        .map_err(|_| "Unexpected response from license server.".to_string())?;
-
-    if let Some(expected_product) = DODO_PRODUCT_ID {
-        let matches = body
-            .product
-            .as_ref()
-            .map(|p| p.product_id == expected_product)
-            .unwrap_or(false);
-        if !matches {
-            return Err("This license key is not for Sip Pro.".to_string());
-        }
-    }
+        .map_err(|_| "activation".to_string())?;
 
     mutate(&app, |d| {
         d.license = License {
@@ -596,16 +569,17 @@ async fn deactivate_license(app: AppHandle) -> Result<Snapshot, String> {
         (d.license.key.clone(), d.license.instance_id.clone())
     };
 
-    // Best-effort remote deactivation to free up the device slot on Dodo Payments.
+    // Best-effort remote deactivation to free up the device slot on Polar.
     if let (Some(k), Some(id)) = (key, instance_id) {
         if id != "lki_dev" {
-            let url = format!("{DODO_API_BASE}/licenses/deactivate");
+            let url = format!("{POLAR_API_BASE}/v1/customer-portal/license-keys/deactivate");
             let client = reqwest::Client::new();
             let _ = client
                 .post(&url)
                 .json(&serde_json::json!({
-                    "license_key": k,
-                    "license_key_instance_id": id,
+                    "key": k,
+                    "organization_id": POLAR_ORG_ID,
+                    "activation_id": id,
                 }))
                 .send()
                 .await;

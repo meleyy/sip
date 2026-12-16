@@ -31,11 +31,11 @@ export default function PrivacyPage() {
 
         <h2>2. Payments &amp; license activation</h2>
         <p>
-          Sip Pro purchases are processed by <strong>Dodo Payments</strong>, our Merchant of Record. Payment details,
-          billing address, and tax information are handled directly by Dodo Payments under their privacy policy.
+          Sip Pro purchases are processed by <strong>Polar</strong>, our Merchant of Record. Payment details,
+          billing address, and tax information are handled directly by Polar under their privacy policy.
         </p>
         <p>
-          When you enter a Sip Pro license key inside the app, Sip sends a single request to Dodo Payments to activate
+          When you enter a Sip Pro license key inside the app, Sip sends a single request to Polar to activate
           your key (including your operating system name, e.g. macOS or Windows, to manage device slots). After
           activation, Sip works completely offline.
         </p>

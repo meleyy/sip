@@ -85,7 +85,7 @@ function Toggle({
     </button>
   );
 }
-import { Picker, orderedLanguages, englishName, language } from "@/components/Picker";
+import { Picker, glasses, duration, orderedLanguages, englishName, language } from "@/components/Picker";
 type Native = {
   remove: boolean;
   folder: string;
@@ -214,7 +214,7 @@ export default function Setup({ native }: { native?: Native }) {
     native ? language(native.settings?.language).code : "fr",
   );
   const l = language(code);
-  const minute = ({ar:"د",hi:"मिनट",id:"menit",vi:"phút"} as Record<string,string>)[code]??"min";
+  useEffect(()=>{document.documentElement.lang=code;document.title=native?.remove?l.remove:l.install},[code,l,native]);
   useEffect(() => {
     if (!native)
       setCode(language(localStorage.getItem("sip.locale") || undefined).code);
@@ -348,7 +348,7 @@ export default function Setup({ native }: { native?: Native }) {
               ? l.exitFirst
               : String(e) === "installed"
                 ? l.remove + " → " + l.install
-                : l.failed + " (" + String(e) + ")",
+                : l.failed,
           );
         });
     }
@@ -453,7 +453,7 @@ export default function Setup({ native }: { native?: Native }) {
             >
               <header data-tauri-drag-region="">
                 {step >= 0 && !remove && !busy && !done ? (
-                  <button onClick={() => go(step - 1)} aria-label={l.undo}>
+                  <button onClick={() => go(step - 1)} aria-label={l.back}>
                     {icon("M14.5 5 7.5 12l7 7")}
                   </button>
                 ) : (
@@ -553,8 +553,8 @@ export default function Setup({ native }: { native?: Native }) {
                       (remove ? (
                         <>
                           <h1>
-                            {l.remove}
-                            <em> ?</em>
+                            {code==="es"?"¿":""}{l.remove}
+                            <em>{code==="ar"?"؟":code==="fr"?" ?":code==="ja"||code==="zh"?"？":"?"}</em>
                           </h1>
                           <p>{l.removed}</p>
                           <div className={s.group}>
@@ -567,9 +567,7 @@ export default function Setup({ native }: { native?: Native }) {
                         </>
                       ) : (
                         <>
-                          <h1>
-                            {l.welcome} <em>Sip.</em>
-                          </h1>
+                          {title(l.greeting)}
                           <h2>{l.tag}</h2>
                           <p>{l.lead}</p>
                         </>
@@ -615,7 +613,7 @@ export default function Setup({ native }: { native?: Native }) {
                                 new Set([30, 45, 60, 90, delay]),
                               )
                                 .sort((a, b) => a - b)
-                                .map((n) => [String(n), n + " " + minute])}
+                                .map((n) => [String(n), duration(l,n)])}
                               onChange={(v) => setDelay(+v)}
                             />
                           </div>
@@ -628,7 +626,7 @@ export default function Setup({ native }: { native?: Native }) {
                                 new Set([4, 6, 8, 10, 12, goal]),
                               )
                                 .sort((a, b) => a - b)
-                                .map((n) => [String(n), n + " " + l.glasses])}
+                                .map((n) => [String(n), glasses(l,n)])}
                               onChange={(v) => setGoal(+v)}
                             />
                           </div>
@@ -708,7 +706,7 @@ export default function Setup({ native }: { native?: Native }) {
                         <>
                           {title(l.ready)}
                           <p>
-                            {l.first} · {delay} {minute}.
+                            {l.first} · {duration(l,delay)}
                           </p>
                         </>
                       ))}
@@ -718,7 +716,7 @@ export default function Setup({ native }: { native?: Native }) {
               {error && (
                 <div className={s.error} role="alert">
                   {error}
-                  <button onClick={() => setError("")}>×</button>
+                  <button aria-label={l.close} onClick={() => setError("")}>×</button>
                 </div>
               )}
               <footer>

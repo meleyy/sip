@@ -103,7 +103,7 @@ export function Island() {
   const level = Math.min(1, today / goal);
 
   return (
-    <div className="island-stage">
+    <div className="island-stage" lang={l.code} dir={l.code==="ar"?"rtl":"ltr"}>
       <motion.div
         className="island"
         initial={false}

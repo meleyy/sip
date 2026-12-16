@@ -222,3 +222,16 @@ button { font: inherit; color: inherit; border: 0; background: none; cursor: poi
 .app:is([lang="hi"],[lang="ar"]) :is(button,.setting,.pro-title){letter-spacing:normal}
 .content[dir="rtl"] .setting{text-align:right}
 .app .pro-submit,.app .btn-pro {white-space:nowrap;flex-shrink:0}
+
+.view > * {flex-shrink:0}
+.setting,.row,.pro-head,.pro-row,.settings-footer{gap:8px;overflow-wrap:anywhere}
+.setting{padding-block:6px}
+.setting > :first-child,.pro-head > div,.pro-row > div{min-width:0}
+.row,.settings-footer,.next-right{flex-wrap:wrap}
+.island-text b {white-space:normal;line-height:1.15;overflow:visible;font-size:14px}
+.island-actions button {max-width:92px;line-height:1.12;min-height:34px;height:auto;padding-block:6px;overflow-wrap:anywhere}
+.island-actions{flex-shrink:0;max-width:55%}
+.island-top{gap:8px}
+.island-text span{font-size:11.5px}
+.island-pill,.drops,.today-count{direction:ltr}
+.pro-input{min-width:0;font-size:12px}

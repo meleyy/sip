@@ -165,3 +165,26 @@ export function Languages({
     />
   );
 }
+
+type Copy = typeof strings.en;
+export function duration(l:Copy,n:number){
+  return n<=0 ? l.now : n+(/^(ja|ko|zh)$/.test(l.code)?"":" ")+l.minute;
+}
+export function glasses(l:Copy,n:number){
+  const form=new Intl.PluralRules(l.code).select(n);
+  if(l.code==="ar") return n===1?"كوب واحد":n===2?"كوبان":n+" "+(form==="few"?"أكواب":"كوبًا");
+  if(l.code==="ru") return n+" "+(form==="one"?"стакан":form==="few"?"стакана":"стаканов");
+  if(l.code==="pl") return n+" "+(form==="one"?"szklanka":form==="few"?"szklanki":"szklanek");
+  const one:Record<string,string>={en:"glass",fr:"verre",es:"vaso",de:"Glas",it:"bicchiere",pt:"copo",nl:"glas"};
+  return n+(/^(ja|ko|zh)$/.test(l.code)?"":" ")+(n===1?one[l.code]??l.glasses:l.glasses);
+}
+export function streakText(l:Copy,n:number){
+  if(l.code==="ru") {
+    const f=new Intl.PluralRules("ru").select(n);
+    return n+" "+(f==="one"?"день":f==="few"?"дня":"дней")+" подряд";
+  }
+  if(l.code==="ar")return n===2?"يومان متتاليان":n+(n%100>=3&&n%100<=10?" أيام متتالية":" يومًا متتاليًا");
+  if(l.code==="zh")return "连续达标 "+n+" 天";
+  if(l.code==="en")return n+"-day streak";
+  return n+(/^(ja|ko)$/.test(l.code)?"":" ")+l.streak;
+}

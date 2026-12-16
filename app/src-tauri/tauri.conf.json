@@ -28,7 +28,7 @@
       },
       {
         "label": "reminder",
-        "title": "Sip reminder",
+        "title": "Sip",
         "url": "index.html?view=reminder",
         "width": 400,
         "height": 180,
