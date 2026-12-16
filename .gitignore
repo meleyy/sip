@@ -1,0 +1,17 @@
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.local
+.env.*.local
+
+# App (Tauri / Vite)
+app/dist/
+app/src-tauri/target/
+
+# Site (Next.js / Vercel)
+site/.next/
+site/out/
+site/.vercel/
+site/tsconfig.tsbuildinfo

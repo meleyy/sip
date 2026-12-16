@@ -1,0 +1,164 @@
+button:focus,
+a:focus,
+input:focus,
+dialog:focus,
+summary:focus {
+  outline: none !important;
+  box-shadow: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible {
+  filter: brightness(1.22);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+button.sip-pick,
+.sip-menu {
+  color: #e6eaf2;
+  background: #26262e;
+  font:
+    500 14px/1.35 "Geist Variable",
+    sans-serif;
+}
+button.sip-pick {
+  border: 0;
+  border-radius: 11px;
+  padding: 8px 11px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  transition:
+    background 0.16s,
+    transform 0.15s;
+}
+button.sip-pick:hover,
+button.sip-pick:focus-visible {
+  background: #353641;
+}
+button.sip-pick:active {
+  transform: scale(0.97);
+}
+.sip-menu {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid #ffffff12;
+  box-shadow: 0 12px 40px #0005;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.sip-menu[open] {
+  display: flex;
+  flex-direction: column;
+  animation: sip-in 0.18s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.sip-menu::backdrop {
+  background: #0002;
+}
+.sip-menu > div {
+  overflow: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #85859266 transparent;
+}
+.sip-menu button {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: inherit;
+  font: inherit;
+  width: 100%;
+  height: 39px;
+  border: none;
+  background: none;
+  border-radius: 10px;
+  padding: 0 11px;
+}
+.sip-menu button:hover,
+.sip-menu button:focus-visible {
+  background: #81869a29;
+  text-decoration: none;
+}
+.sip-menu button[aria-selected="true"] {
+  color: #87beff;
+  background: #348cff26;
+}
+.sip-menu .sip-tick {
+  font-size: 12px;
+  opacity: 0.75;
+}
+.sip-menu.light,
+button.sip-pick.light {
+  background: #f3f4f7;
+  color: #181920;
+}
+.sip-menu.light button[aria-selected="true"] {
+  color: #095bc2;
+}
+@keyframes sip-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px) scale(0.97);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sip-menu[open] {
+    animation: none;
+  }
+}
+
+
+button.sip-pick.sip-language-trigger,
+button.sip-pick.sip-language-trigger:hover {
+  background: transparent;
+  font-size: 13px;
+  padding: 6px 7px;
+  gap: 5px;
+  font-weight: 450;
+}
+.sip-language-trigger svg { width: 11px; opacity: .6 }
+.sip-menu.sip-languages {
+  padding: 3px;
+  background: #19191d;
+  border-radius: 12px;
+  box-shadow: 0 6px 22px #0002;
+  color: #f3f3f4;
+  --secondary: #a0a0a8;
+  --current: #75b2ff;
+}
+.sip-languages::backdrop {background:transparent}
+.sip-menu.sip-languages.light {
+  background: #f7f7f6;
+  color: #17171b;
+  --secondary: #66666d;
+  --current: #1168cd;
+}
+.sip-menu.sip-languages button {
+  height: 44px;
+  padding: 0 10px;
+  text-align: left;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  transition: background-color 120ms ease-out;
+}
+.sip-menu.sip-languages button[aria-selected="true"] {color:var(--current)}
+.sip-menu.sip-languages button:is(:hover, :focus-visible) {
+  background: #88889914;
+  filter: none;
+  text-decoration: none;
+}
+.sip-names {
+  display: grid;
+  gap: 1px;
+  font: 450 13px/16px "Geist Variable",sans-serif;
+}
+.sip-names small {
+  color: var(--secondary);
+  font: 400 11px/14px "Geist Variable",sans-serif;
+}
+
+.sip-names[lang="ar"],.sip-names[lang="hi"] {line-height:18px;text-align:left;letter-spacing:normal}
+.sip-names small {text-align:left}
